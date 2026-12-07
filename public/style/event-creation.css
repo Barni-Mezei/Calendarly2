@@ -1,0 +1,11 @@
+form {
+    width: 500px;
+}
+
+.formInput {
+    width: 100%;
+}
+
+.formInput :is(input[type="text"], textarea) {
+    width: 100%;
+}

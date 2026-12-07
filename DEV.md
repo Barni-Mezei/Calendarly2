@@ -1,29 +1,36 @@
 # Naming conventions
 
-*Identifier: **Any name.** Can be a variable, a function or an enum name.*
+*Identifier: **Any name.** Can be a variable or a function*
 
-Identifier names should be in camle case: `longVariableName`
+Identifier names should be in camel case: `longVariableName`
 Global identifiers should be in upper snake case: `GLOBAL_VAR`
 
 Class names should be in upper camel case: `LongClassName`
 
+Lists should be named plural ex.: "event**s**"
+
 # Strings
 
-Strings are should be always in double quotes (`"`) instead of single ones.
+Strings should always be in double quotes (`"`) instead of single ones.
 
 # Functions
 
-Boolean function arguments should always start with `is` ex.: "is_required"
+Boolean function arguments should always start with `is` ex.: "isRequired"
 
 # Code formatting
 
 Code indentation should be set to **4 spaces** and line endings should be **LF** instead of **CRLF**
-Keep all code consistent with other code snippets.
+Keep all code consistent across all files!
 Avoid unnecessary empty lines.
 
-Always keep at least one empty line at thbe end of a file.
+Always keep at least one empty line at the end of a file.
+
+# CSS
+
+IDs are in `camelCase`
+class names are in `kebab-case`
 
 # Backend
 
 End point names should be `kebab-case` (ex.: `/event-list`)
-Database columns are `snake_case`
+Database column names are in `snake_case`

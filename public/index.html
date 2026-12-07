@@ -17,15 +17,31 @@
         </div>
 
         <nav>
-            <button>Register</button>
-            <button>Login</button>
+            <a href="/register" class="button">Register</a>
+            <a href="/login" class="button">Login</a>
         </nav>
     </header>
 
     <main>
-        <h1>Calendarly</h1>
+        <div class="title">
+            <h1>Calendarly</h1>
+        </div>
+
+        <hr>
+
         <p>An event planner webapp designed for organinisng group gatherings</p>
-        <button>Create new event</button>
+
+        <div class="center">
+            <a class="button" href="/event-creation">Create new event</a>
+        </div>
+
+        <p>DEBUG links</p>
+        <a href="/login">login</a>
+        <a href="/register">register</a>
+        <a href="/event-creation">event-creation</a>
+        <a href="/dashboard">dashboard</a>
+        <a href="/event-view">event-view</a>
+
     </main>
 
     <footer>
@@ -37,7 +53,8 @@
         </p>
     </footer>
 
-    <script src="scripts/theme_manager.js"></script>
+    <script src="scripts/global.js"></script>
+    <script src="scripts/background.js"></script>
     <script src="scripts/index.js"></script>
 </body>
 </html>

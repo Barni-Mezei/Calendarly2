@@ -3,6 +3,8 @@ html:first-of-type {
     --background: #0d001a;
     --icons: #467272;
     --fontColor: #35646d;
+    --errorColor: #c96c6c;
+    --selectColor: #8cc96e;
 
     --calTop: #342031;
     --calBackground: #3c1533;

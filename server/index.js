@@ -12,46 +12,14 @@ let server = app.listen(PORT, function () {
 
 server.keepAliveTimeout = 12000;
 
-// Setup express.js
-app.set("views", "./public");
-app.use(express.static("public"));
+// Serve the public directory
+app.use(express.static(path.join(__dirname, "..", "public"), {
+    extensions: ["html"],
+}));   
 
 //***************
 //* GET methods *
 //***************
-
-// Pages
-
-app.get("/", function (req, res) {
-    res.redirect("/index");
-});
-
-
-app.get("/index", function (req, res) {
-    res.render("index");
-});
-
-
-app.get("/register", function (req, res) {
-    res.render("register");
-});
-
-
-app.get("/login", function (req, res) {
-    res.render("login");
-});
-
-
-app.get("/dashboard", function (req, res) {
-    res.render("dashboard");
-});
-
-
-app.get("/event-creation", function (req, res) {
-    res.render("event-creation");
-});
-
-// Data endpoints
 
 app.get("/events", function (req, res) {
     // Event list for a user
@@ -81,7 +49,7 @@ app.post("/login", function (req, res) {
 });
 
 
-app.post("/new-event", function (req, res) {
+app.post("/create-event", function (req, res) {
     // New event creation form
     res.json({});
 });

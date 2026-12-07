@@ -17,12 +17,14 @@ CREATE TABLE IF NOT EXISTS "events" (
     title TEXT NOT NULL,
     description TEXT DEFAULT "",
 
-    date_range_start TIME NOT NULL,
-    date_range_end TIME NOT NULL
+    date_range_start TIME NOT NULL, -- Participants can select dates in this range
+    date_range_end TIME NOT NULL,
+
+    expires_at TIME -- Voting stops at this event, if NULL no time limit was set
 );
 
--- Available date ranges for a user for a specific event
-CREATE TABLE IF NOT EXISTS "date_ranges" (
+-- Available dates for a user for a specific event
+CREATE TABLE IF NOT EXISTS "dates" (
     id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
 
     user_id INTEGER NOT NULL,
@@ -36,13 +38,17 @@ CREATE TABLE IF NOT EXISTS "date_ranges" (
 -- Connector tables
 --
 
+-- Which user has access to this event, and in which qualification
 CREATE TABLE IF NOT EXISTS "user_to_event" (
     id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
 
     user_id INTEGER NOT NULL,
-    event_id INTEGER NOT NULL
+    event_id INTEGER NOT NULL,
+
+    role TEXT NOT NULL -- Administrator, viewer, guest, etc.
 );
 
+-- URLs for public events
 CREATE TABLE IF NOT EXISTS "event_urls" (
     id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
 

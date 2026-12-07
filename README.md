@@ -6,7 +6,8 @@ Visit [calendarly.io](https://calendarly.io/) to try it out!
 
 # How to use
 
-- First, register an user, or create a link based event.
-- Then invite your friends to the event, or send them the link.
-- After joining, select the date ranges you would be available for this event.
-- When everyone is done selecting ranges, the best possible date will be shown, from the intersection of all submitted ranges.
+- Optionally start by registering a user
+- Then create an event
+- Invite your friends to the event, or send them a public link
+- As a participant, after joining to an event, select the dates you would be available for this event
+- When everyone is done selecting ranges, the best possible date will be shown

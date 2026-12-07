@@ -1,0 +1,61 @@
+#calendar {
+    flex-flow: column nowrap;
+}
+
+.calendar-nav button {
+    width: 40px;
+    height: 40px;
+    line-height: calc(20px - 0.5em);
+}
+
+#monthName {
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+#calendarDays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+    gap: 5px;
+}
+
+#calendarDays .day {
+    position: relative;
+    display: flex;
+
+    align-items: end;
+    justify-content: end;
+
+    width: 80px;
+    height: 80px;
+
+    padding: 5px;
+
+    border: 2px solid var(--fontColor);
+    background-color: var(--calTop);
+}
+
+#calendarDays .day.faded {
+    opacity: 0.25;
+}
+
+#calendarDays .day.selected {
+    border: 2px solid var(--selectColor);
+    color: var(--selectColor);
+}
+
+#calendarDays .day.selected::after {
+    content: "";
+
+    position: absolute;
+
+    top: 0px;
+    left: 0px;
+
+    width: 90px;
+    height: 90px;
+
+    opacity: 0.25;
+    background-color: var(--selectColor);
+}

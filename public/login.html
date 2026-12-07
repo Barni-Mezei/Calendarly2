@@ -13,14 +13,16 @@
 
     <header>
         <nav>
-            <button>Home</button>
+            <a href="/index" class="button">Home</a>
         </nav>
     </header>
 
     <main>
         <h1>Login</h1>
-
+        
         <form action="/login" method="post">
+            <p class="error" id="errorMessage"></p>
+
             <div class="formInput">
                 <label for="">Username</label>
                 <input type="text">
@@ -35,7 +37,7 @@
         <!-- Planned: Add "Login with google" button -->
         <!-- <button disabled>Login with goole</button> -->
 
-        <p class="disclaimer">
+        <p class="faded">
             Don't have an account? 
             <a href="/register">Register</a>
         </p>
@@ -50,7 +52,8 @@
         </p>
     </footer>
 
-    <script src="scripts/theme_manager.js"></script>
+    <script src="scripts/global.js"></script>
+    <script src="scripts/background.js"></script>
     <script src="scripts/login.js"></script>
 </body>
 </html>
