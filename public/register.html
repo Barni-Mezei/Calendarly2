@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendarly - register</title>
+
+    <link rel="stylesheet" href="style/global.css">
+    <link rel="stylesheet" href="style/register.css">
+</head>
+<body>
+    <canvas id="background"></canvas>
+
+    <header>
+        <nav>
+            <button>Home</button>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Register</h1>
+
+        <form action="/register" method="post">
+            <div class="formInput">
+                <label for="">Username</label>
+                <input type="text">
+            </div>
+
+            <div class="formInput">
+                <label for="">Password</label>
+                <input type="text">
+            </div>
+
+            <div class="formInput">
+                <label for="">Password again</label>
+                <input type="text">
+            </div>
+        </form>
+
+        <!-- Planned: Add "Login with google" button -->
+        <!-- <button disabled>Login with goole</button> -->
+
+        <p class="disclaimer">
+            Already have an account? 
+            <a href="/login">Login</a>
+        </p>
+    </main>
+
+    <footer>
+        <p>
+            Created by
+            <a href="https://github.com/Barni-Mezei">Mezei Barnabás</a>
+            <a href="https://github.com/IGK111">Straubinger Bence</a>
+            <a href="https://github.com/kivikovi15">Kovács Kevin</a>
+        </p>
+    </footer>
+
+    <script src="scripts/theme_manager.js"></script>
+    <script src="scripts/register.js"></script>
+</body>
+</html>
