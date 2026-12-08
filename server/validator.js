@@ -17,7 +17,7 @@ function prepare(str) {
  * @param {String} str A string to check
  * @returns {Boolean}
  */
-module.exports.isInteger = function(str) {
+module.exports.isInteger = function (str) {
     if (typeof str !== "string") return false;
     str = this.prepare(str);
     if (str === "") return false;
@@ -30,7 +30,7 @@ module.exports.isInteger = function(str) {
  * @param {String} str A string to check
  * @returns {Boolean}
  */
-module.exports.isFloat = function(str) {
+module.exports.isFloat = function (str) {
     if (typeof str !== "string") return false;
     str = this.prepare(str);
     if (str === "") return false;
@@ -43,7 +43,7 @@ module.exports.isFloat = function(str) {
  * @param {String} str A string to check
  * @returns {Boolean}
  */
-module.exports.isNumber = function(str) {
+module.exports.isNumber = function (str) {
     if (typeof str !== "string") return false;
     str = this.prepare(str);
     if (str === "") return false;
@@ -58,7 +58,7 @@ module.exports.isNumber = function(str) {
  * @param {Number} max the top of the range (inclusive)
  * @returns {Boolean}
  */
-module.exports.isInRange = function(num, min = -Infinity, max = Infinity) {
+module.exports.isInRange = function (num, min = -Infinity, max = Infinity) {
     if (typeof num !== "number") return false;
     return num >= min && num <= max;
 }
@@ -68,7 +68,7 @@ module.exports.isInRange = function(num, min = -Infinity, max = Infinity) {
  * @param {String} str The string to convert
  * @returns {Number|null} The converted value or null on error
  */
-module.exports.convertToNumber = function(str) {
+module.exports.convertToNumber = function (str) {
     if (this.isInteger(str)) {
         return parseInt(str);
     }
@@ -91,7 +91,24 @@ module.exports.convertToNumber = function(str) {
  * @param {Number} max The top of the length range (inclusive)
  * @returns {Boolean}
  */
-module.exports.hasLength = function(str, min = 1, max = 512) {
+module.exports.hasLength = function (str, min = 1, max = 512) {
     if (typeof str !== "string") return false;
     return str.length >= min && str.length <= max;
+}
+
+/*************************************/
+/* FORM SANITIZER&VALIDATORFUNCTIONS */
+/*************************************/
+
+module.exports.FORMS = {
+    event: { title: "string", description: "string", start: "date", end: "date", expires: "date", visibility: "string", username: ["string"] },
+    login: { username: "string", password: "", confirmPassword: "", nickname: "string", email: "email", visibility: "string" }
+}
+
+
+module.exports.isValidData = function isValidData(obj, dataFormat) {
+    //check obj based on dataFormat
+    for (const key in obj) {
+        if (typeof (key) === FORM.key) { return true }
+    }
 }
