@@ -64,16 +64,20 @@ app.get("/days", function (req, res) {
 
 app.post("/register", function (req, res) {
     // A user wants to register
-
-    res.json({});
+    const newUser = req.body; //{username:"", password:"", confirmPassword:"", nickname:"", email:"", visibility:""}
+        if (isValidData(newUser)) {
+        db.createUser(newUser)
+        res.json("User profile created succesfully");
+    }
+    res.json("User profile creation failed");
 });
 
 
 app.post("/login", function (req, res) {
     // A user wants to login
-    let userName
+    let Username = req.body
 
-    const user = db.getUserByUsername(userName)
+    const user = db.getUserByUsername(Username)
 
 
 
@@ -83,13 +87,21 @@ app.post("/login", function (req, res) {
 
 app.post("/create-event", function (req, res) {
     // New event creation form
-
-    res.json({});
+    const newEvent = req.body; //{title:"", description:"", start:"", end:"", expires:"", visibility:"", username:[""]}
+    if (validator.isValidData(newEvent,validator.FORM.event)) {
+        db.createEvent(newEvent)
+        res.json("Event created succesfully");
+    }
+    res.json("Event creation failed");
 });
 
 
 app.post("/set-date", function (req, res) {
     // A user marked a date so it is available for them
-
+    let request = req.body // TODO sanitization
+    for (const element of request) {
+        
+    }
+    db.setDate(request.day.date, request.day.status, request.event_id, request.user_id);
     res.json({});
 });
