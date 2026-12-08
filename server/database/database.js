@@ -1,5 +1,6 @@
 
-const sqlite3 = require("sqlite3");
+const Database = require("better-sqlite3");
+const path = require("path");
 const fs = require("fs");
 
 const userManager = require("./user_manager")
@@ -11,7 +12,7 @@ const userManager = require("./user_manager")
 module.exports.errorMessage = "";
 
 
-/** @enum {Number} */
+/** @enum {number} */
 module.exports.UserRoles = Object.freeze({
     OWNER: 1,
     VIEWER: 2,
@@ -23,27 +24,98 @@ module.exports.UserRoles = Object.freeze({
 // Connection management
 //
 
-let DB = null;
+let DB;
+let isInHarness = false;
 
-module.exports.init = function () {
+/**
+ * Initialises the database connection
+ * **It must be called before any database operations**
+ */
+module.exports.init = async function () {
     module.exports.errorMessage = "";
 
-    DB = new sqlite3.Database("database.sqlite");
-
-    // Initialise tables
-    const databaseStructure = fs.readFileSync("server/database/database_structure.sql", "utf-8");
-    DB.exec(databaseStructure);
-
+    // Get command line arguments
     const args = process.argv.slice(2);
 
+    // Database starts fresh
+    if (args.includes("--fresh")) {
+        try {
+            fs.unlinkSync(path.join(__dirname, "database.sqlite"));
+        } catch (err) {
+            if (err.code !== 'ENOENT') throw err;
+        }
+    }
+
+    DB = new Database(path.join(__dirname, "database.sqlite"));
+
+    DB.pragma("foreign_keys = ON");
+    DB.pragma("synchronous = NORMAL");
+
+    // Initialise tables
+    const databaseStructure = fs.readFileSync(path.join(__dirname, "database_structure.sql"), "utf-8");
+
+    try {
+        DB.exec(`BEGIN IMMEDIATE`);
+        DB.exec(databaseStructure);
+        DB.exec(`COMMIT`);
+    } catch (err) {
+        DB.exec(`ROLLBACK`);
+        console.log("Unable to setup the database", err);
+    }
+
     if (args.includes("--demo-user")) {
-        console.log("Adding demo user");
+        module.exports.call(module.exports.createUser, "demouser", "123456");
     }
 }
 
+/**
+ * Closes the database connection
+ */
 module.exports.destroy = function () {
     DB.close();
 }
+
+/**
+ * Executes a database function and handles database errors
+ * Any error messages will be stored in `db.errorMessage`
+ * @param {function} fn A db function to execute
+ * @param  {...any} args Arguments for the specified db function
+ * @returns {any} Returns what the db function would return.
+ * If NULL is returned, it means there was an error
+ */
+module.exports.call = function (fn, ...args) {
+    isInHarness = true;
+
+    module.exports.errorMessage = "";
+
+    try {
+        DB.exec(`BEGIN IMMEDIATE`);
+
+        const result = fn(...args);
+
+        if (result === null) {
+            DB.exec(`ROLLBACK`);
+        } else if (result === undefined) {
+            console.log(`Function (${fn.name}) not implemented yet`);
+            DB.exec(`ROLLBACK`);
+        } else {
+            DB.exec(`COMMIT`);
+        }
+
+        return result;
+
+    } catch (err) {
+        module.exports.errorMessage = `Database error: ${err}`;
+
+        DB.exec(`ROLLBACK`);
+
+        return null;
+
+    } finally {
+        isInHarness = false;
+    }
+}
+
 
 
 //
@@ -52,61 +124,74 @@ module.exports.destroy = function () {
 
 /**
  * Registers a new user
- * @param {String} username The new user's username
- * @param {String} password  The new user's plain text password
- * @returns {Integer|null} The new user's ID or NULL on error
+ * @param {string} username The new user's username
+ * @param {string} password  The new user's plain text password
+ * @returns {number|null} The new user's ID or NULL on error
  */
 module.exports.createUser = function(username, password) {
-    module.exports.errorMessage = "";
-    // Check if user exists
-    // Check username validity
-    // hash password
-    // insert
-    //return ststus
+    if (!isInHarness) {
+        console.error("Use call() instead of calling directly!")
+        return null;
+    }
+
+    const user = DB.prepare(`SELECT id FROM users WHERE username = ?`).get(username);
+
+    if (user !== undefined) {
+        module.exports.errorMessage = "Username already taken!";
+        return null;
+    }
+
+    const {hash, salt} = userManager.getPasswordHash(password);
+
+    const result = DB.prepare(`
+        INSERT INTO users (
+            username, password_hash, password_salt
+        ) VALUES (
+            ?, ?, ?
+        )
+    `).run(username, hash, salt);
+
+    return result?.lastInsertRowid ?? null;
 }
-
-/*
-
-// Insert
-const insert = db.prepare('INSERT INTO users (name, email) VALUES (?, ?)');
-insert.run('Ada', 'ada@example.com');
-
-// Read one row
-const user = db.prepare('SELECT * FROM users WHERE id = ?').get(1);
-
-// Read all rows
-const all = db.prepare('SELECT id, name FROM users').all();
-
-
-*/
 
 /**
  * Returns with all data in the `user` table for the specified user
- * @param {Number} userId The ID of a user
- * @returns {Object|null} User data, or NULL on error
+ * @param {number} userId The ID of a user
+ * @returns {object|null} User data, or NULL on error
  */
 module.exports.getUserById = function(userId) {
-    module.exports.errorMessage = "";
-    // Get user form table
+    if (!isInHarness) {
+        console.error("Use call() instead of calling directly!")
+        return null;
+    }
+
+    return DB.prepare(`SELECT * FROM users WHERE id = ?`).get(userId) ?? null;
 }
 
 /**
  * Returns with all data in the `user` table for the specified user
- * @param {String} username The username of a user
- * @returns {Object|null} User data, or NULL on error
+ * @param {string} username The username of a user
+ * @returns {object|null} User data, or NULL on error
  */
 module.exports.getUserByUsername = function(username) {
-    module.exports.errorMessage = "";
-    // Get user form table
+    if (!isInHarness) {
+        console.error("Use call() instead of calling directly!")
+        return null;
+    }
+
+    return DB.prepare(`SELECT * FROM users WHERE username = ?`).get(username) ?? null;
 }
 
 /**
  * Returns with a list of user IDs representing this user's friends
- * @param {Number} userId The ID of a user to get the firends list
- * @returns {Array|null} Firends list, or NULL on error
+ * @param {number} userId The ID of a user to get the firends list
+ * @returns {array|null} Firends list, or NULL on error
  */
 module.exports.getUserFriends = function(userId) {
-    module.exports.errorMessage = "";
+    if (!isInHarness) {
+        console.error("Use call() instead of calling directly!")
+        return null;
+    }
     // Join firends, return IDs
 }
 
@@ -117,21 +202,41 @@ module.exports.getUserFriends = function(userId) {
 
 /**
  * Creates a new event
- * @param {String} title 
- * @param {String} description 
- * @returns {Integer|null} The ID of the newly created event, or NULL on error
+ * @param {string} title The name of the event
+ * @param {string} description The description of the event
+ * @param {string} description The description of the event
+ * @returns {number|null} The ID of the newly created event, or NULL on error
  */
-module.exports.createEvent = function(title, rangeStart, rangeEnd, description = "") {
-    module.exports.errorMessage = "";
+module.exports.createEvent = function(title, rangeStart, rangeEnd, expiresAt, description = "") {
+    if (!isInHarness) {
+        console.error("Use call() instead of calling directly!")
+        return null;
+    }
+
+    const result = DB.prepare(`
+        INSERT INTO events (
+            title, description,
+            date_range_start, date_range_end, expires_at
+        ) VALUES (
+            ?, ?, ?, ?, ?
+        )
+    `).run(title, description, rangeStart, rangeEnd, expiresAt);
+
+    return result?.lastInsertRowid ?? null;
 }
 
 /**
- * COnnects a user
- * @param {Integer} userId The ID of a suser to ocnnect to the event
- * @param {Integer} eventId The ID of the event to connect 
+ * Connects a user to an event
+ * @param {number} userId The ID of a suser to ocnnect to the event
+ * @param {number} eventId The ID of the event to connect 
  * @param {UserRoles} role Role of this user (The `UserRoles` enum contains accepted values)
  */
 module.exports.addUserToEvent = function(userId, eventId, role = module.exports.UserRoles.VIEWER) {
+    if (!isInHarness) {
+        console.error("Use call() instead of calling directly!")
+        return null;
+    }
+
     // Check if connection already exists
     // Add conenction
 }
@@ -140,13 +245,16 @@ module.exports.addUserToEvent = function(userId, eventId, role = module.exports.
 
 /**
  * Updates
- * @param {String} date The date to mark (YYY-MM-DDISO-8601)
- * @param {Boolean} status 
- * @param {Integer} eventId 
- * @returns {Integer|null} The ID of the newly created event, or NULL on error
+ * @param {string} date The date to mark (YYY-MM-DDISO-8601)
+ * @param {boolean} status The status of the date (marked, or unmarked)
+ * @param {number} eventId The event to mark at
+ * @returns {true|null} The ID of the newly created event, or NULL on error
  */
 module.exports.setDate = function(date, status, eventId, userId) {
-    module.exports.errorMessage = "";
+    if (!isInHarness) {
+        console.error("Use call() instead of calling directly!")
+        return null;
+    }
 
     // status == true: insert, otherwise delete
 }

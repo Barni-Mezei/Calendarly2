@@ -47,7 +47,9 @@ canvas#background {
 
     z-index: -1;
 
-    background-color: var(--background);
+    pointer-events: none;
+
+    background-color: transparent;
 }
 
 img, input, button {
@@ -166,6 +168,14 @@ footer p {
 .break {
     flex-basis: 100%;
 }
+
+.gap {
+    display: inline-block;
+
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
 
 /* Custom UI widgets */
 
