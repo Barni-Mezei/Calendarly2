@@ -34,3 +34,6 @@ class names are in `kebab-case`
 
 End point names should be `kebab-case` (ex.: `/event-list`)
 Database column names are in `snake_case`
+JSON fields are in `snake_case`
+
+All date and timestamps should be in **ISO-8601** ex.: `2026-12-01T00:00:00.000Z`

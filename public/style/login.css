@@ -4,7 +4,3 @@ main {
     align-items: center;
     justify-content: start;
 }
-
-.disclaimer {
-    filter: grayscale(0.8);
-}

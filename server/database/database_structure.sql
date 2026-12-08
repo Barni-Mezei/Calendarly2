@@ -5,6 +5,7 @@ CREATE TABLE IF NOT EXISTS "users" (
     id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
 
     username TEXT NOT NULL,
+    nickname TEXT DEFAULT "",
     password_hash TEXT NOT NULL,
     password_salt TEXT NOT NULL,
 
@@ -30,7 +31,7 @@ CREATE TABLE IF NOT EXISTS "dates" (
     user_id INTEGER NOT NULL,
     event_id INTEGER NOT NULL,
 
-    date TIME NOT NULL,
+    date TIME NOT NULL
 );
 
 
@@ -46,6 +47,14 @@ CREATE TABLE IF NOT EXISTS "user_to_event" (
     event_id INTEGER NOT NULL,
 
     role TEXT NOT NULL -- Administrator, viewer, guest, etc.
+);
+
+-- Which users are friends with each other
+CREATE TABLE IF NOT EXISTS "friends" (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+
+    user_id_a INTEGER NOT NULL,
+    user_id_b INTEGER NOT NULL
 );
 
 -- URLs for public events
