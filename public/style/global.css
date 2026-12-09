@@ -211,6 +211,7 @@ footer p {
 
 :is(hr) {
     filter: drop-shadow(0px 0px 10px var(--fontColor));
+    border-color: var(--fontColor);
 }
 
 /* Form items */
