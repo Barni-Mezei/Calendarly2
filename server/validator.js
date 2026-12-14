@@ -97,18 +97,22 @@ module.exports.hasLength = function (str, min = 1, max = 512) {
 }
 
 /*************************************/
-/* FORM SANITIZER&VALIDATORFUNCTIONS */
+/* FORM VALIDATORFUNCTIONS */
 /*************************************/
 
 module.exports.FORMS = {
-    event: { title: "string", description: "string", start: "date", end: "date", expires: "date", visibility: "string", username: ["string"] },
-    login: { username: "string", password: "", confirmPassword: "", nickname: "string", email: "email", visibility: "string" }
+    event: { title: "string", description: "string", start: "date", end: "date", expires: "date", visibility: "string", username: "*string" },
+    register: { username: "string", password: "string", confirmPassword: "string", nickname: "string", email: "email", visibility: "string" },
+    login: { username: "string", password: "string", email: "email" }
 }
 
 
 module.exports.isValidData = function isValidData(obj, dataFormat) {
     //check obj based on dataFormat
+
     for (const key in obj) {
-        if (typeof (key) === FORM.key) { return true }
+        if (typeof(obj[key]) !== dataFormat[key]) { return false }
     }
+
+    return true;
 }
