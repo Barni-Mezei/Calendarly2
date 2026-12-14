@@ -3,9 +3,19 @@
  * @param {String} str The string to prepare
  * @returns {String|null} The prepared string or null on error
  */
-function prepare(str) {
+function prepare(str) { //TODO proper sanitizer
+    /* TODO LIST
+    blacklist every possible mallicius HTML
+    when finding one replace it with its whitelisted variant
+    */
+    const unallowedHTML = ["<", ">", "<script>"];
+    const allowedHTML = ["&lt;", "&gt;", ""];
     if (typeof str !== "string") return null;
-    return str.trim();
+    let string = str;
+    for (let i = 0; i < unallowedHTML.length; i++) {
+        string.replaceAll(unallowedHTML[i], allowedHTML[i]);
+    }
+    return string;
 }
 
 /********************/
@@ -155,6 +165,9 @@ module.exports.isValidData = function isValidData(obj, dataFormat) {
 
     for (const key in obj) {
         if (typeof (obj[key]) !== dataFormat[key]) { return false }
+        switch (key) {
+            case title: sanitizeString(obj[key])
+        }
     }
 
     return true;
