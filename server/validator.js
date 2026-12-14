@@ -110,7 +110,7 @@ module.exports.isDate = function (str) {
     str = this.prepare(str);
     if (str === "") return false;
 
-    return str.match("^([0-9]{4,}(?:-[0-9]{2}){2})T((?:[0-9]{2}:){2}[0-9]{2}\.[0-9]{3})Z$") !== null;
+    return str.match("^(\d{4,})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})\.\d{3}Z$") !== null;
 }
 
 /**
@@ -120,16 +120,7 @@ module.exports.isDate = function (str) {
  */
 module.exports.convertToDate = function (str) {
     if (this.isDate(str)) {
-        let Date = this.isDate(str);
-        let year = Date.split("T")[0].split("-")[0];
-        let month = Date.split("T")[0].split("-")[1];
-        let day = Date.split("T")[0].split("-")[2];
-
-        let hour = Date.split("T")[1].split(".")[0].split(":")[0];
-        let minute = Date.split("T")[1].split(".")[0].split(":")[1];
-        let second = Date.split("T")[1].split(".")[0].split(":")[2];
-
-        let jsDate = new Date(year, month, day, hour, minute, second);
+        let jsDate = new Date(str);
         return jsDate;
     }
     return null;
