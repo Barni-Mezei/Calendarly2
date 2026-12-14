@@ -55,18 +55,25 @@ app.get("/events", function (req, res) {
 app.get("/events/:id", function (req, res) {
     // The details for an event
     // TODO: Error check db call
-    const events = db.call(getUserEvents, req);
-    const event = events.find(c => c.id === Number(req.params.id));
-    if (!event) {
+    const event = db.call(db.getEventById, Number(req.params.id));
+    if (event === null) {
         console.log(`Error: event not found`);
-        return res.status(404).json({ error: "No event with id " + req.params.id });
+        return res.status(404).json({ error: db.errorMessage });
     }
     res.json({ event });
 })
 
-app.get("/days", function (req, res) {
+app.get("/events/:id/days", function (req, res) {
     // List of days marked for available to an event
-    res.json({});
+    let markedDays = [];
+    const event = db.call(db.getEventById, Number(req.params.id));
+    const eventDates = db.call(db.getDatesByEventId, Number(req.params.id));
+    for (const element of eventDates) {
+        if(!markedDays.date.includes) {
+            markedDays.push(element.date);
+        }
+    }
+    res.json({markedDays});
 });
 
 
@@ -78,9 +85,9 @@ app.get("/days", function (req, res) {
 app.post("/register", function (req, res) {
     // A user wants to register
     const newUser = req.body; //{username:"", password:"", confirmPassword:"", nickname:"", email:"", visibility:""}
-        if (isValidData(newUser)) {
+    if (isValidData(newUser)) {
         // TODO: Error check db call
-        db.call(createUser, newUser);
+        db.call(db.createUser, newUser);
         res.json("User profile created succesfully");
     }
     res.json("User profile creation failed");
@@ -92,16 +99,19 @@ app.post("/login", function (req, res) {
     let Username = req.body
 
     // TODO: Error check db call
-    const user = db.call(getUserByUsername, Username);
+    const user = db.call(db.getUserByUsername, Username);
+    const UserLogin = req.body
+    if (user.hash === db.getHash(UserLogin.password))
 
-    res.status(404).json({ error: `Login failed` });
+
+        res.status(404).json({ error: `Login failed` });
 });
 
 
 app.post("/create-event", function (req, res) {
     // New event creation form
     const newEvent = req.body; //{title:"", description:"", start:"", end:"", expires:"", visibility:"", username:[""]}
-    if (validator.isValidData(newEvent,validator.FORM.event)) {
+    if (validator.isValidData(newEvent, validator.FORM.event)) {
         // TODO: Error check db call
         db.call(createEvent, newEvent);
         res.json("Event created succesfully");
@@ -114,7 +124,7 @@ app.post("/set-date", function (req, res) {
     // A user marked a date so it is available for them
     let request = req.body // TODO sanitization
     for (const element of request) {
-        
+
     }
     // TODO: Error check db call
     db.call(setDate, request.day.date, request.day.status, request.event_id, request.user_id);
