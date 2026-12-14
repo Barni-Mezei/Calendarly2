@@ -46,13 +46,19 @@ app.use(express.static(path.join(__dirname, "..", "public"), {
 //* GET methods *
 //***************
 
-app.get("/events", function (req, res) {
+app.get("/api/friendslist", function (req, res) {
+    // Event list for a user
+    friends = db.call(db.getUserFriends, req);
+    res.json(friends);
+});
+
+app.get("/api/events", function (req, res) {
     // Event list for a user
     events = db.call(db.getUserEvents, req);
     res.json(events);
 });
 
-app.get("/events/:id", function (req, res) {
+app.get("/api/events/:id", function (req, res) {
     // The details for an event
     // TODO: Error check db call
     const event = db.call(db.getEventById, Number(req.params.id));
@@ -63,7 +69,7 @@ app.get("/events/:id", function (req, res) {
     res.json({ event });
 })
 
-app.get("/events/:id/days", function (req, res) {
+app.get("/api/events/:id/days", function (req, res) {
     // List of days marked for available to an event
     let markedDays = [];
     const event = db.call(db.getEventById, Number(req.params.id));
@@ -82,21 +88,22 @@ app.get("/events/:id/days", function (req, res) {
 //****************
 
 
-app.post("/register", function (req, res) {
+app.post("/api/register", function (req, res) {
     // A user wants to register
     const newUser = req.body; //{username:"", password:"", confirmPassword:"", nickname:"", email:"", visibility:""}
     if (isValidData(newUser)) {
         // TODO: Error check db call
-        db.call(db.createUser, newUser);
+        let id = db.call(db.createUser, newUser.username, newUser.password);
+        if(id === null){res.json("User profile creation failed")}
         res.json("User profile created succesfully");
     }
     res.json("User profile creation failed");
 });
 
 
-app.post("/login", function (req, res) {
+app.post("/api/login", function (req, res) {
     // A user wants to login
-    let Username = req.body
+    let Username = req.body; //{ username: "", password: "", email: "" }
 
     // TODO: Error check db call
     const user = db.call(db.getUserByUsername, Username);
@@ -108,7 +115,7 @@ app.post("/login", function (req, res) {
 });
 
 
-app.post("/create-event", function (req, res) {
+app.post("/api/create-event", function (req, res) {
     // New event creation form
     const newEvent = req.body; //{title:"", description:"", start:"", end:"", expires:"", visibility:"", username:[""]}
     if (validator.isValidData(newEvent, validator.FORM.event)) {
@@ -120,7 +127,7 @@ app.post("/create-event", function (req, res) {
 });
 
 
-app.post("/set-date", function (req, res) {
+app.post("/api/set-date", function (req, res) {
     // A user marked a date so it is available for them
     let request = req.body // TODO sanitization
     for (const element of request) {
