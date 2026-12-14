@@ -114,6 +114,28 @@ module.exports.isDate = function (str) {
 }
 
 /**
+ * Attempts to convert a string into a date. It returns null on failure
+ * @param {String} str The string to convert
+ * @returns {Number|null} The converted value or null on error
+ */
+module.exports.convertToDate = function (str) {
+    if (this.isDate(str)) {
+        let Date = this.isDate(str);
+        let year = Date.split("T")[0].split("-")[0];
+        let month = Date.split("T")[0].split("-")[1];
+        let day = Date.split("T")[0].split("-")[2];
+
+        let hour = Date.split("T")[1].split(".")[0].split(":")[0];
+        let minute = Date.split("T")[1].split(".")[0].split(":")[1];
+        let second = Date.split("T")[1].split(".")[0].split(":")[2];
+
+        let jsDate = new Date(year, month, day, hour, minute, second);
+        return jsDate;
+    }
+    return null;
+}
+
+/**
  * Checks if the provided string is an email
  * @param {String} str A string to check
  * @returns {Boolean}
@@ -141,7 +163,7 @@ module.exports.isValidData = function isValidData(obj, dataFormat) {
     //check obj based on dataFormat
 
     for (const key in obj) {
-        if (typeof(obj[key]) !== dataFormat[key]) { return false }
+        if (typeof (obj[key]) !== dataFormat[key]) { return false }
     }
 
     return true;
