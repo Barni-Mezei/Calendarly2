@@ -29,11 +29,19 @@ window.addEventListener("mousemove", function (event) {
     });
 });
 
+window.addEventListener("mousedown", function (event) {
+    for (let i = 0; i < 5; i++) {
+        points.push({
+            x: event.clientX + randFloat(-30, 30),
+            y: event.clientY + randFloat(-30, 30),
+            time: 0.5,
+        });
+    }
+});
+
 
 function backgroundLoop(elapsed) {
-    context.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--background").trim();
-
-    context.fillRect(0, 0, canv.width, canv.height);
+    context.clearRect(0, 0, canv.width, canv.height);
 
     // Draw points
 
@@ -46,9 +54,11 @@ function backgroundLoop(elapsed) {
             2, 2
         );
 
+        // Decrease point life time
         p.time -= randFloat(0.005, 0.025);
     }
 
+    // Remove faded points
     points = points.filter(p => p.time > 0);
 
     requestAnimationFrame(backgroundLoop);

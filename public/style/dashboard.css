@@ -1,0 +1,54 @@
+.calendar {
+    width: 100%;
+    box-sizing: border-box;
+
+    display: grid;
+    gap: 2px;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    background-color: var(--calBackground);
+    border: 4px solid var(--calBorders);
+
+}
+
+.calendar > * {
+    box-sizing: border-box;
+}
+
+.days {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid var(--calBorders);
+    margin: 0;
+    padding: 2px;
+    text-align: center;
+    overflow-wrap:anywhere;
+    font-size: clamp(0.65rem, 2.5vw, 1.25rem);
+}
+
+.month {
+    width:100%;
+    grid-column: 1 / -1;
+    background-color: var(--calTop);
+    border: none;
+}
+
+.date {
+    width: 100%;
+    font-size: clamp(0.65rem, 2.5vw, 1.25rem);
+    min-width: 0;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    margin: 0;
+    padding: 4px;
+    background-color: var(--calTop);
+}
+
+.empty {
+    background-color: none;
+}
