@@ -52,19 +52,6 @@ module.exports.isNumber = function (str) {
 }
 
 /**
- * Checks if the provided string is a date
- * @param {String} str A string to check
- * @returns {Boolean}
- */
-module.exports.isNumber = function (str) {
-    if (typeof str !== "string") return false;
-    str = this.prepare(str);
-    if (str === "") return false;
-
-    return str.match("^([0-9]{4,}(?:-[0-9]{2}){2})T((?:[0-9]{2}:){2}[0-9]{2}\.[0-9]{3})Z$") !== null;
-}
-
-/**
  * Checks if the provided number is in the range: [min;max]
  * @param {Number} num The number to check
  * @param {Number} min The bottom of the range (inclusive)
@@ -107,6 +94,36 @@ module.exports.convertToNumber = function (str) {
 module.exports.hasLength = function (str, min = 1, max = 512) {
     if (typeof str !== "string") return false;
     return str.length >= min && str.length <= max;
+}
+
+/********************/
+/* COMPLEX FUNCTIONS */
+/********************/
+
+/**
+ * Checks if the provided string is a date
+ * @param {String} str A string to check
+ * @returns {Boolean}
+ */
+module.exports.isDate = function (str) {
+    if (typeof str !== "string") return false;
+    str = this.prepare(str);
+    if (str === "") return false;
+
+    return str.match("^([0-9]{4,}(?:-[0-9]{2}){2})T((?:[0-9]{2}:){2}[0-9]{2}\.[0-9]{3})Z$") !== null;
+}
+
+/**
+ * Checks if the provided string is an email
+ * @param {String} str A string to check
+ * @returns {Boolean}
+ */
+module.exports.isEmail = function (str) {
+    if (typeof str !== "string") return false;
+    str = this.prepare(str);
+    if (str === "") return false;
+
+    return str.match("[a-zA-Z][\.+_\w\d]*@[\w\d]+\.[\w\d]{2, 5}") !== null;
 }
 
 /*************************************/
