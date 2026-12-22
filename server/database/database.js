@@ -76,6 +76,10 @@ module.exports.destroy = function () {
 }
 
 /**
+ * NOTE: The `call` method should have been a decorator...
+ */
+
+/**
  * Executes a database function and handles database errors
  * Any error messages will be stored in `db.errorMessage`
  * @param {function} fn A db function to execute
@@ -245,7 +249,7 @@ module.exports.addUserToEvent = function(userId, eventId, role = module.exports.
 
 /**
  * Updates
- * @param {string} date The date to mark (YYY-MM-DDISO-8601)
+ * @param {string} date The date to mark (YYY-MM-DD ISO-8601)
  * @param {boolean} status The status of the date (marked, or unmarked)
  * @param {number} eventId The event to mark at
  * @returns {true|null} The ID of the newly created event, or NULL on error
@@ -257,4 +261,19 @@ module.exports.setDate = function(date, status, eventId, userId) {
     }
 
     // status == true: insert, otherwise delete
+}
+
+
+
+//
+// Debug functions
+//
+
+module.exports.DEBUG_getUserFriends = function () {
+    return [
+        {username: "KissAkos23"},
+        {username: "x_Ssniper_x"},
+        {username: "anongus"},
+        {username: "Monokly69"},
+    ]
 }
