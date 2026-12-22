@@ -2,7 +2,7 @@
 
 **Calendarly** is a calendar web app designed for planning and organising events for small groups. This app is an ideal choice for planning family gatherings, birthday parties or any event where the number of people involved would make messaging groups too complicated to use.
 
-Visit [calendarly.io](https://calendarly.io/) to try it out!
+Visit ~~[calendarly.io](https://calendarly.io/)~~ to try it out!
 
 # Installation guide
 
@@ -21,6 +21,15 @@ node server/server.js
 # View the page on:
 http://localhost:5500/profile
 ```
+
+## Step 3
+
+- Screen: The user profile page. Here, the user sees it's friends and pending friend requests.
+- Address: /api/friendslist
+- Data file: `server/database/database.js: line 272`
+- One row: `{ "username": "KissJanos42" }`
+- Run: See the installation guide section, then visit, http://localhost:5500/profile
+
 
 # How to use
 
