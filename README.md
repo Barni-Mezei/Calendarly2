@@ -19,16 +19,16 @@ npm install
 node server/server.js
 
 # View the page on:
-http://localhost:5500/profile
+http://localhost:5500/
 ```
 
 ## Step 3
 
-- Screen: The user profile page. Here, the user sees it's friends and pending friend requests.
-- Address: /api/friendslist
-- Data file: `server/database/database.js: line 272`
-- One row: `{ "username": "KissJanos42" }`
-- Run: See the installation guide section, then visit, http://localhost:5500/profile
+- Screen: The user profile page. Here, the user can see it's friends and pending friend requests. The paper mockup page can be found [here](docs/profile.jpg)
+- Address: [/api/friendslist](http://localhost:5500/api/friendslist)
+- Data file: [server/database/data.json](server/database/data.json)
+- One row: `{"id": 2, "username": "KissAkos23", "join_date": "2026-02-12"}`
+- Run: See the **Installation guide** section, then visit http://localhost:5500/profile
 
 
 # How to use

@@ -270,10 +270,7 @@ module.exports.setDate = function(date, status, eventId, userId) {
 //
 
 module.exports.DEBUG_getUserFriends = function () {
-    return [
-        {username: "KissAkos23"},
-        {username: "x_Ssniper_x"},
-        {username: "anongus"},
-        {username: "Monokly69"},
-    ]
+    // Later getUserFriends will be used
+
+    return require("./data.json");
 }
