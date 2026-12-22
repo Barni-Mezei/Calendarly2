@@ -1,8 +1,26 @@
-# Calendarly
+# What is Calendarly
 
 **Calendarly** is a calendar web app designed for planning and organising events for small groups. This app is an ideal choice for planning family gatherings, birthday parties or any event where the number of people involved would make messaging groups too complicated to use.
 
 Visit [calendarly.io](https://calendarly.io/) to try it out!
+
+# Installation guide
+
+```sh
+# Clone the repository
+git clone https://github.com/Barni-Mezei/Calendarly2.git
+
+cd Calendarly2
+
+# Install dependencies
+npm install
+
+# Start the server
+node server/server.js
+
+# View the page on:
+http://localhost:5500/profile
+```
 
 # How to use
 

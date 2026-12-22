@@ -1,0 +1,52 @@
+#usernameForm {
+    max-width: 400px;
+}
+
+#userSearchForm {
+    display: flex;
+    gap: 5px;
+    width: 100%;
+}
+
+#userSearchForm input {
+    width: 0px;
+    flex-grow: 1;
+}
+
+.list-container {
+    display: grid;
+    grid-template-rows: 40px 1fr;
+    grid-template-columns: max(80px, 33%) max(100px, 33%) max(100px, 33%);
+
+    align-items: center;
+
+    gap: 5px;
+}
+
+.list-item p {
+    margin: 0px;
+}
+
+.list {
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: start;
+    justify-content: end;
+
+    align-self: flex-start;
+}
+
+#inviteFriendList .list-item {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+}
+
+#inviteFriendList .list-item p {
+    margin-right: auto;
+}
+
+#inviteFriendList .list-item button {
+    width: 36px;
+}
