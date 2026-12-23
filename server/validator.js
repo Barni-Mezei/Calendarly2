@@ -156,7 +156,8 @@ module.exports.isEmail = function (str) {
 module.exports.FORMS = {
     event: { title: "string", description: "string", start: "date", end: "date", expires: "date", visibility: "string", username: "*string" },
     register: { username: "string", password: "string", confirmPassword: "string", nickname: "string", email: "email", visibility: "string" },
-    login: { username: "string", password: "string", email: "email" }
+    login: { username: "string", password: "string", email: "email" },
+    friends: {id: "number", username: "string", friendOf_id: "number"}
 }
 
 
