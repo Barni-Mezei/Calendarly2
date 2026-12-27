@@ -82,9 +82,9 @@ app.get("/api/events/:id/days", function (req, res) {
     res.json({markedDays});
 });
 
-app.get("/api/friendslist/:id", function (req, res) {
+app.get("/api/friendslist", function (req, res) {
     // List of the user's friends
-    const friends = db.call(db.DEBUG_getUserFriends, Number(req.params.id)); //the :id here is the User's id who's friends we are searching
+    const friends = db.call(db.DEBUG_getUserFriends); //the :id here is the User's id who's friends we are searching
 
     res.json({friends});
 });
