@@ -86,7 +86,7 @@ app.get("/api/friendslist", function (req, res) {
     // List of the user's friends
     const friends = db.call(db.DEBUG_getUserFriends); //the :id here is the User's id who's friends we are searching
 
-    res.json({friends});
+    res.json(friends);
 });
 
 
