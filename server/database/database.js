@@ -100,7 +100,7 @@ module.exports.call = function (fn, ...args) {
         if (result === null) {
             DB.exec(`ROLLBACK`);
         } else if (result === undefined) {
-            console.log(`Function (${fn.name}) not implemented yet`);
+            console.log(`Function '${fn.name}()' is not implemented yet!`);
             DB.exec(`ROLLBACK`);
         } else {
             DB.exec(`COMMIT`);
@@ -111,7 +111,9 @@ module.exports.call = function (fn, ...args) {
     } catch (err) {
         module.exports.errorMessage = `Database error: ${err}`;
 
-        DB.exec(`ROLLBACK`);
+        if (DB.inTransaction) {
+            DB.exec(`ROLLBACK`);
+        }
 
         return null;
 
@@ -132,7 +134,7 @@ module.exports.call = function (fn, ...args) {
  * @param {string} password  The new user's plain text password
  * @returns {number|null} The new user's ID or NULL on error
  */
-module.exports.createUser = function(username, password) {
+module.exports.createUser = function createUser(username, password) {
     if (!isInHarness) {
         console.error("Use call() instead of calling directly!")
         return null;
@@ -163,7 +165,7 @@ module.exports.createUser = function(username, password) {
  * @param {number} userId The ID of a user
  * @returns {object|null} User data, or NULL on error
  */
-module.exports.getUserById = function(userId) {
+module.exports.getUserById = function getUserById(userId) {
     if (!isInHarness) {
         console.error("Use call() instead of calling directly!")
         return null;
@@ -177,7 +179,7 @@ module.exports.getUserById = function(userId) {
  * @param {string} username The username of a user
  * @returns {object|null} User data, or NULL on error
  */
-module.exports.getUserByUsername = function(username) {
+module.exports.getUserByUsername = function getUserByUsername(username) {
     if (!isInHarness) {
         console.error("Use call() instead of calling directly!")
         return null;
@@ -191,7 +193,7 @@ module.exports.getUserByUsername = function(username) {
  * @param {number} userId The ID of a user to get the firends list
  * @returns {array|null} Firends list, or NULL on error
  */
-module.exports.getUserFriends = function(userId) {
+module.exports.getUserFriends = function getUserFriends(userId) {
     if (!isInHarness) {
         console.error("Use call() instead of calling directly!")
         return null;
@@ -211,7 +213,7 @@ module.exports.getUserFriends = function(userId) {
  * @param {string} description The description of the event
  * @returns {number|null} The ID of the newly created event, or NULL on error
  */
-module.exports.createEvent = function(title, rangeStart, rangeEnd, expiresAt, description = "") {
+module.exports.createEvent = function createEvent(title, rangeStart, rangeEnd, expiresAt, description = "") {
     if (!isInHarness) {
         console.error("Use call() instead of calling directly!")
         return null;
@@ -235,7 +237,7 @@ module.exports.createEvent = function(title, rangeStart, rangeEnd, expiresAt, de
  * @param {number} eventId The ID of the event to connect 
  * @param {UserRoles} role Role of this user (The `UserRoles` enum contains accepted values)
  */
-module.exports.addUserToEvent = function(userId, eventId, role = module.exports.UserRoles.VIEWER) {
+module.exports.addUserToEvent = function addUserToEvent(userId, eventId, role = module.exports.UserRoles.VIEWER) {
     if (!isInHarness) {
         console.error("Use call() instead of calling directly!")
         return null;
@@ -254,7 +256,7 @@ module.exports.addUserToEvent = function(userId, eventId, role = module.exports.
  * @param {number} eventId The event to mark at
  * @returns {true|null} The ID of the newly created event, or NULL on error
  */
-module.exports.setDate = function(date, status, eventId, userId) {
+module.exports.setDate = function setDate(date, status, eventId, userId) {
     if (!isInHarness) {
         console.error("Use call() instead of calling directly!")
         return null;
@@ -269,7 +271,7 @@ module.exports.setDate = function(date, status, eventId, userId) {
 // Debug functions
 //
 
-module.exports.DEBUG_getUserFriends = function () {
+module.exports.DEBUG_getUserFriends = function DEBUG_getUserFriends() {
     // Later getUserFriends will be used
 
     return require("./data.json");
