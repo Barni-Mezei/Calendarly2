@@ -6,6 +6,7 @@
     display: flex;
     gap: 5px;
     width: 100%;
+    justify-content: center;
 }
 
 #userSearchForm input {
@@ -13,14 +14,28 @@
     flex-grow: 1;
 }
 
+#userSearchForm h2 {
+    height: 10px;
+}
+
 .list-container {
     display: grid;
-    grid-template-rows: 40px 1fr;
-    grid-template-columns: max(80px, 33%) max(100px, 33%) max(100px, 33%);
-
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: center;
-
     gap: 5px;
+}
+
+.list-containers {
+    width: auto;
+
+    display: flex;
+
+    flex-flow: column nowrap;
+    align-items: start;
+    justify-content: end;
+    align-self: flex-start;
+
+    border: 1px solid var(--border-color);
 }
 
 .list-item p {
@@ -48,5 +63,5 @@
 }
 
 #inviteFriendList .list-item button {
-    width: 36px;
+    width: 80px;
 }

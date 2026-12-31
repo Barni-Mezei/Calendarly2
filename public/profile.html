@@ -24,6 +24,7 @@
 
         <hr>
 
+        <h2>Profile Settings</h2>
         <form action="/set-username" method="post" id="usernameForm">
             <p class="error" id="errorMessage"></p>
 
@@ -36,53 +37,48 @@
 
         <h2>Friends</h2>
 
-        <label>Invite friend</label>
-        <input type="text" value="https://caledarly.io/aXw5G6jk" readonly>
+        <label for="inviteLink">Invite friend</label>
+        <input type="text" value="https://caledarly.io/aXw5G6jk" name="inviteLink" id="inviteLink" readonly>
         <button>Copy</button>
 
         <div class="list-container">
-            <div>
-                <p>Friends</p>
+
+            <div id="currentFriends" class="list-containers">
+                <h3>Friends</h3>
+                <div id="currentFriendList" class="list">
+                    <div class="list-item">
+                        <p>Friend 1</p>
+                    </div>            
+                </div>
             </div>
-            <div>
+
+
+            <div id="addFriends" class="list-containers">
+                <h3>Add Friends</h3>
                 <form action="/search-user" method="post" id="userSearchForm">
                     <input type="text" placeholder="Search username">
                     <button>Search</button>
                 </form>
+                <div id="addNewFriendList" class="list">
+                    <div class="list-item">
+                        <p>user1</p>
+                    </div>   
+                </div>
             </div>
-            <div>
-                <p>Pending invites</p>
+            
+            
+            <div id="pendingInvites" class="list-containers">
+                <h3>Pending invites</h3>
+                <div id="inviteFriendList" class="list">
+                    <div class="list-item">
+                        <p>addedYou1</p>
+                        <button>Accept</button>
+                        <button>Decline</button>
+                    </div>
+                </div>
             </div>
 
-            <div id="currentFriendList" class="list">
-                <div class="list-item">
-                    <p>Friend 1</p>
-                </div>
-                <div class="list-item">
-                    <p>Friend 2</p>
-                </div>
-                <div class="list-item">
-                    <p>Friend 3</p>
-                </div>
-            </div>
-            <div id="searchFriendList" class="list">
-                <div class="list-item">
-                    <p>Aaa</p>
-                </div>
-                <div class="list-item">
-                    <p>Bbb</p>
-                </div>
-                <div class="list-item">
-                    <p>Ccc</p>
-                </div>
-            </div>
-            <div id="inviteFriendList" class="list">
-                <div class="list-item">
-                    <p>Ddd</p>
-                    <button>O</button>
-                    <button>X</button>
-                </div>
-            </div>
+
         </div>
     </main>
 
