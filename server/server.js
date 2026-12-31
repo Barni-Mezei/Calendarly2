@@ -47,8 +47,7 @@ app.use(express.static(path.join(__dirname, "..", "public"), {
 //***************
 
 app.get("/api/friendslist", function (req, res) {
-    // Event list for a user
-    friends = db.call(db.getUserFriends, req);
+    const friends = db.call(db.DEBUG_getUserFriends);
     res.json(friends);
 });
 
@@ -80,13 +79,6 @@ app.get("/api/events/:id/days", function (req, res) {
         }
     }
     res.json({markedDays});
-});
-
-app.get("/api/friendslist", function (req, res) {
-    // List of the user's friends
-    const friends = db.call(db.DEBUG_getUserFriends); //there will be :id which is the User's id who's friends we are searching
-
-    res.json(friends);
 });
 
 
