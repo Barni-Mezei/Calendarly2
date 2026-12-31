@@ -1,3 +1,55 @@
+.list-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: 5px;
+}
+
+.list-containers {
+    width: auto;
+    height: 45vh;
+    
+    padding: 15px;
+    padding-top: 0px;
+    
+    display: flex;
+    
+    flex-flow: column nowrap;
+    align-items: start;
+    justify-content: start;
+    align-self: flex-start;
+
+    border: 3px solid var(--calBorders);
+}
+
+.list {
+    width: 100%;
+}
+
+.list-item p {
+    margin: 0px;
+}
+
+.list-item {
+    flex: 0 0 auto;
+}
+
+.list {
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: start;
+    justify-content: start;
+
+    align-self: flex-start;
+    max-height: 40vh;
+    overflow-y: auto;
+}
+
+.hr {
+    width: 25vw;
+    margin-left: 0px;
+}
+
 #usernameForm {
     max-width: 400px;
 }
@@ -18,43 +70,10 @@
     height: 10px;
 }
 
-.list-container {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: center;
-    gap: 5px;
-}
-
-.list-containers {
-    width: auto;
-
-    display: flex;
-
-    flex-flow: column nowrap;
-    align-items: start;
-    justify-content: end;
-    align-self: flex-start;
-
-    border: 1px solid var(--border-color);
-}
-
-.list-item p {
-    margin: 0px;
-}
-
-.list {
-    display: flex;
-    flex-flow: column nowrap;
-    align-items: start;
-    justify-content: end;
-
-    align-self: flex-start;
-}
-
 #inviteFriendList .list-item {
     display: flex;
     align-items: center;
-
+    
     width: 100%;
 }
 
@@ -64,4 +83,16 @@
 
 #inviteFriendList .list-item button {
     width: 80px;
+}
+
+
+@media (max-width: 1600px) {
+    .hr {
+        width: 40vw;
+    }
+}
+@media (max-width: 900px) {
+    .hr {
+        width: 100%;
+    }
 }
